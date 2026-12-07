@@ -2,18 +2,23 @@
 import datetime as dt
 import html
 import json
+import os
 from pathlib import Path
 import re
 import urllib.request
 
 USER = 'diyan07-ctrl'
+TOKEN = os.environ.get('GITHUB_TOKEN', '')
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets'
 ASSETS.mkdir(exist_ok=True)
 STAMP = dt.datetime.now(dt.timezone.utc).strftime('%d %b %Y')
 
 def get(url):
-    request = urllib.request.Request(url, headers={'User-Agent': USER + '-public-profile', 'Accept': 'application/vnd.github+json' if 'api.github.com' in url else 'text/html'})
+    headers = {'User-Agent': USER + '-public-profile', 'Accept': 'application/vnd.github+json' if 'api.github.com' in url else 'text/html'}
+    if TOKEN and 'api.github.com' in url:
+        headers['Authorization'] = f'Bearer {TOKEN}'
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=45) as response:
         return response.read().decode()
 

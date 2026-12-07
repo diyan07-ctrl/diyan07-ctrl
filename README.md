@@ -33,4 +33,4 @@ I write C/C++ firmware for STM32 and ESP32 boards and use Python for computer vi
 
 <img src="assets/last-updated.svg" alt="Last successful update in India Standard Time.">
 
-<sub>Public activity and language statistics refresh every hour.</sub>
+<sub>Public activity and language statistics refresh every 15 minutes.</sub>
